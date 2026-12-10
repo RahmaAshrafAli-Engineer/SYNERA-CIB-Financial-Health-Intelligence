@@ -1,82 +1,154 @@
-# SYNERA | CIB Financial Health Intelligence
+# SYNERA | CIB Customer Intelligence Platform
 
-### An Explainable AI-Powered Banking Intelligence Solution
+### Explainable AI-Powered Banking Intelligence & Privacy-Preserving Federated Learning
 
 <p align="center">
-    Developed by Rahma Ashraf Ali Faragallah
-  <br/>
-  AI Lead & AI Developer | Team Leader
-  <br/>
-  Commercial International Bank (CIB) — Bank 1
-  <br/>
+  <strong>Turning Financial Data into Intelligent Banking Decisions</strong>
+</p>
+
+<p align="center">
+  Developed by <strong>Rahma Ashraf Ali Faragallah</strong><br/>
+  AI Lead & AI Developer | Team Leader<br/>
   SYNERA — Federated Banking Intelligence System
 </p>
 
 ---
 
-## 01. Introduction
+## 01. Project Overview
 
-Financial institutions operate in an increasingly data-driven environment where understanding customers requires more than traditional financial reporting.
+**SYNERA (Federated Banking Intelligence System)** is an AI-powered FinTech graduation project designed to explore how Machine Learning and Federated Learning can transform traditional banking data into actionable customer intelligence.
 
-Customer income, savings, expenses, debt, and financial behavior provide valuable signals about their financial conditions. However, transforming these signals into meaningful intelligence requires analytical systems capable of identifying patterns, assessing financial health, and explaining their predictions.
+The project focuses on understanding customer financial behavior, assessing financial health, and generating interpretable insights that can support more informed banking decisions.
 
-**SYNERA – CIB Financial Health Intelligence** is a Machine Learning solution developed as part of SYNERA, a Federated Banking Intelligence System.
+Rather than relying on a single predictive model, SYNERA combines complementary AI capabilities within a broader banking intelligence architecture.
 
-This implementation focuses on assessing customer financial health through a supervised classification model, supported by an Explainable AI layer that aims to make predictions understandable and actionable.
+The current CIB implementation brings together two independent Machine Learning models through a unified interactive Streamlit application:
 
-The solution is also designed to become part of a unified **CIB Customer Intelligence Streamlit Application**, integrating Financial Health Classification and Customer Segmentation into one interactive banking intelligence experience.
+- **Customer Segmentation:** Identifies meaningful customer groups using financial and behavioral characteristics.
+- **Financial Health Classification:** Evaluates customer financial conditions across five health categories.
+- **Explainable AI (XAI):** Provides understandable explanations of individual financial health predictions.
+- **Customer Intelligence Dashboard:** Brings model outputs, customer profiles, and analytical insights into one interface.
 
-The vision is simple:
+The broader architecture explores Federated Learning across four simulated banking environments, allowing participating banks to contribute to shared model intelligence without directly exchanging raw customer records.
 
-**Turn customer financial data into meaningful intelligence, understandable predictions, and better-informed banking decisions.**
-
----
-
-## 02. Business Problem
-
-Banks manage large volumes of financial and behavioral customer data. Yet, having access to data does not automatically provide a clear understanding of each customer's financial position.
-
-Important questions include:
-
-- How financially healthy is a customer?
-- Which financial indicators influence their financial condition?
-- Which customers may be experiencing financial vulnerability?
-- How can financial risk signals be identified through structured customer data?
-- How can Machine Learning predictions be explained to banking users?
-- How can analytical results be transformed into practical financial insights?
-
-This project addresses these questions by developing a classification-based financial health assessment solution and an explainability layer.
+**Our vision:** Build a more intelligent, interpretable, and privacy-conscious banking ecosystem.
 
 ---
 
-## 03. Project Objectives
+## 02. The Business Problem
 
-The main objectives are to:
+Banks generate significant amounts of customer financial and behavioral data. However, transforming this information into meaningful customer intelligence remains a challenge.
 
-- Develop a Machine Learning model for customer financial health classification.
-- Identify patterns across customer financial indicators.
-- Evaluate performance across different financial health categories.
-- Analyze the challenges associated with imbalanced target classes.
-- Improve model transparency through Explainable AI.
-- Explain individual predictions using relevant financial indicators.
-- Identify potential areas for financial improvement.
-- Generate understandable, customer-oriented recommendations.
-- Prepare the model for integration into a unified Streamlit application.
-- Establish a consistent local modeling approach across the simulated banks participating in SYNERA.
+Traditional reporting and isolated analytical models may not provide a complete understanding of customer financial conditions.
+
+Financial institutions need answers to questions such as:
+
+- Which customers demonstrate similar financial behaviors?
+- How financially healthy is an individual customer?
+- Which financial indicators contribute to financial vulnerability?
+- What factors explain an AI-generated prediction?
+- How can customer insights support better-informed banking decisions?
+- How can multiple banking institutions benefit from shared intelligence while preserving data privacy?
+
+SYNERA explores these challenges through Machine Learning, Explainable AI, interactive analytics, and a Federated Learning architecture.
 
 ---
 
-# 04. Financial Health Classification
+## 03. Solution Architecture
 
-## Problem Type
+SYNERA is designed around three complementary intelligence layers.
 
-**Supervised Machine Learning — Multi-Class Classification**
+| Layer | Purpose |
+|---|---|
+| Customer Intelligence | Understand customer profiles and behavioral patterns |
+| Predictive Intelligence | Classify financial health and generate customer-level predictions |
+| Explainable Intelligence | Interpret predictions and identify potential improvement areas |
 
-The objective is to classify each customer into one of five financial health categories based on their financial profile.
+These capabilities are integrated into a unified banking intelligence experience.
+
+### Core AI Capabilities
+
+**1. Customer Segmentation**
+
+An unsupervised Machine Learning approach that discovers customer groups based on financial and behavioral characteristics.
+
+**2. Financial Health Classification**
+
+A supervised multi-class classification model that assesses customer financial conditions.
+
+**3. Explainable AI**
+
+An interpretation layer that provides explanations for individual model predictions, highlights relevant financial indicators, and identifies potential areas for improvement.
+
+**4. Federated Banking Intelligence**
+
+A broader architecture exploring collaborative model training across multiple simulated banking environments without centralizing raw customer data.
+
+---
+
+## 04. Customer Segmentation
+
+**Problem Type:** Unsupervised Machine Learning
+
+**Algorithm:** K-Means Clustering
+
+Customer Segmentation aims to discover meaningful groups of customers based on their financial and behavioral characteristics.
+
+Instead of relying on predefined customer labels, the model identifies patterns and similarities within customer profiles.
+
+### Model Objectives
+
+- Discover customer financial behavior patterns.
+- Identify groups with similar financial characteristics.
+- Understand differences in income, savings, debt, and spending.
+- Support more meaningful customer profiling.
+- Provide a foundation for customer-level intelligence.
+
+### Segmentation Features
+
+The CIB segmentation implementation uses six features:
+
+- Age
+- Monthly Income
+- Transformed Savings
+- Debt-to-Income Ratio
+- Total Transactions
+- Expense-to-Income Ratio
+
+### Segmentation Workflow
+
+1. Data exploration and quality assessment.
+2. Feature engineering and transformation.
+3. Feature scaling.
+4. Determining the number of clusters.
+5. K-Means model training.
+6. Cluster evaluation and interpretation.
+7. Customer segment profiling.
+
+### Identified Customer Profiles
+
+The CIB implementation uses four interpreted customer segments:
+
+| Segment | Description |
+|---|---|
+| Debt-Burdened | Customers with relatively high debt burdens |
+| Highly Active | Customers with high transaction activity |
+| Affluent Savers | Customers with stronger savings profiles |
+| Entry-Level / Low Buffer | Customers with relatively limited financial buffers |
+
+These segment names represent interpretations of the discovered clusters rather than predefined target classes.
+
+---
+
+## 05. Financial Health Classification
+
+**Problem Type:** Supervised Machine Learning — Multi-Class Classification
+
+The Financial Health Classification model assesses individual customer financial conditions using structured financial indicators.
 
 ### Target Categories
 
-| Financial Health Category | Interpretation |
+| Category | Interpretation |
 |---|---|
 | Excellent | Strong financial position |
 | Good | Healthy financial condition |
@@ -84,215 +156,141 @@ The objective is to classify each customer into one of five financial health cat
 | Poor | Weak financial condition |
 | At Risk | High financial vulnerability |
 
-These categories provide a structured representation of customer financial conditions.
+### Modeling Workflow
 
-## Machine Learning Workflow
+**1. Data Understanding & Exploration**
+- Dataset inspection.
+- Financial feature analysis.
+- Target distribution assessment.
+- Missing values and data quality checks.
+- Class imbalance analysis.
 
-The modeling pipeline follows a structured development process:
-
-### 1. Data Understanding & Exploration
-
-- Dataset structure inspection.
-- Feature distribution analysis.
-- Target variable analysis.
-- Financial indicator exploration.
-- Missing value and data quality checks.
-- Class distribution assessment.
-
-### 2. Data Preprocessing
-
+**2. Data Preprocessing**
 - Feature preparation.
 - Data transformation.
 - Encoding where required.
-- Feature scaling where required.
+- Consistent preprocessing for training and inference.
 - Handling class imbalance where appropriate.
-- Consistent training and inference transformations.
 
-### 3. Model Development
-
+**3. Model Development**
 - Model selection.
-- Model training.
+- Training and validation.
 - Hyperparameter optimization.
-- Validation.
 - Performance comparison.
 
-### 4. Model Evaluation
+**4. Model Evaluation**
 
 The evaluation process considers:
 
-- Accuracy.
-- Precision.
-- Recall.
-- F1-score.
-- Macro F1-score.
-- Confusion Matrix.
-- Classification Report.
-- Individual class performance.
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- Macro F1-score
+- Confusion Matrix
+- Classification Report
+- Minority-class performance
 
-Special attention is given to minority classes, particularly the Poor and At Risk categories, since overall accuracy alone may not reflect how effectively a model identifies financially vulnerable customers.
+Particular attention is given to the Poor and At Risk categories, where class imbalance can make overall accuracy misleading.
+
+The objective is not simply to maximize accuracy, but to understand how effectively the model identifies different financial health conditions.
 
 ---
 
-# 05. Explainable Artificial Intelligence (XAI)
+## 06. Explainable Artificial Intelligence (XAI)
 
-## Beyond Predictive Results
+### Beyond Predictions — Understanding the Reasoning
 
-A prediction becomes more valuable when its underlying reasoning can be understood.
+In financial applications, a prediction is more useful when its underlying reasoning can be interpreted.
 
-This project incorporates an Explainability layer to provide more transparency into individual Financial Health Classification results.
-
-Instead of presenting only a predicted category, the system is designed to provide a structured explanation of the customer's financial profile.
+SYNERA incorporates an Explainability layer into Financial Health Classification to make customer-level predictions more understandable.
 
 ### Customer-Level Explainability
 
-**1. Why This Result?**
+**Why This Result?**
 
-Provides an explanation of the financial indicators supporting the predicted category.
+Explains the financial indicators supporting the predicted financial health category.
 
-**2. Areas to Improve**
+**Areas to Improve**
 
-Highlights financial indicators that may require attention and could contribute to a weaker financial position.
+Highlights financial indicators that may require attention based on the customer's financial profile.
 
-**3. Recommendations**
+**Recommendations**
 
-Provides relevant financial guidance based on the customer's profile and identified improvement areas.
+Provides understandable, customer-oriented guidance based on identified improvement areas.
 
-### Explainability Features
+### Explainability Objectives
 
-- Individual customer prediction explanations.
-- Financial indicator interpretation.
-- Identification of potential financial weaknesses.
-- Customer-oriented recommendations.
-- Consistent explanation structure for the banking environments.
+- Interpret individual predictions.
+- Highlight relevant financial indicators.
+- Identify potential financial weaknesses.
+- Improve transparency of model outputs.
+- Support human review and decision-making.
 
-### Why Explainability Matters
-
-In financial applications, an unexplained prediction may be difficult to interpret or use responsibly.
-
-Explainability helps bridge the gap between Machine Learning outputs and practical banking intelligence by making model results easier to understand and review.
-
-The explanations are intended to support human assessment, not replace professional banking decisions or guarantee financial outcomes.
+Explainability is intended to support banking assessment, not replace professional judgment or guarantee financial outcomes.
 
 ---
 
-# 06. Unified Customer Intelligence Application
+## 07. Interactive Streamlit Dashboard
 
-## One Application. Two Complementary AI Models.
+### One Application. Two AI Models. Unified Customer Intelligence.
 
-The broader CIB implementation is designed to bring two independent Machine Learning models together in one interactive Streamlit application.
+The CIB implementation includes an interactive Streamlit application that integrates Customer Segmentation and Financial Health Classification into one dashboard.
 
-### Model 1 — Customer Segmentation
+The application provides a structured interface for exploring customer portfolios, analyzing financial health, interpreting customer segments, and evaluating individual customer profiles.
 
-**Algorithm:** K-Means Clustering
+### Dashboard Modules
 
-Identifies customer groups based on financial and behavioral characteristics.
-
-The model aims to uncover meaningful customer profiles and support a deeper understanding of banking customer behavior.
-
-### Model 2 — Financial Health Classification
-
-**Task:** Multi-Class Classification
-
-Assesses the financial condition of individual customers and assigns them to one of five financial health categories.
-
-The Explainability layer provides additional insight into the predicted result.
-
-### Planned Streamlit Modules
-
-| Module | Functionality |
+| Module | Description |
 |---|---|
-| Banking Overview | Aggregated customer statistics and financial insights |
-| Customer Profile | Customer-level financial information |
-| Customer Segmentation | Customer cluster prediction and interpretation |
-| Financial Health | Financial health classification |
-| Explainable AI | Prediction explanations and improvement recommendations |
-| Banking Insights | Visual analysis of customer groups and financial health distributions |
+| Portfolio Overview | High-level customer portfolio insights |
+| Customer Segments | Customer clustering and segment analysis |
+| Financial Health | Customer financial health assessment |
+| Customer 360 | Individual customer profile exploration |
+| What-if Scorer | Interactive customer scoring and scenario analysis |
+| Models & Validation | Model information and validation results |
+| About | Project and application information |
 
-### Application Architecture
+### Application Structure
 
-```text
-                 CIB Customer Data
-                         |
-                         v
-              Customer Intelligence
-                         |
-             +-----------+-----------+
-             |                       |
-             v                       v
-      Customer Segmentation    Financial Health
-          K-Means Model        Classification Model
-             |                       |
-             v                       v
-      Customer Segment          Health Category
-                                     |
-                                     v
-                              Explainability
-                                     |
-             +-----------+-----------+
-                         |
-                         v
-                 Streamlit Application
-                         |
-                         v
-               Unified Customer Profile
-                  & Banking Insights
+The dashboard follows a modular architecture:
+
+- `app.py` — Main application entry point and navigation.
+- `core/` — Application configuration, theme, and shared components.
+- `views/` — Individual dashboard modules.
+
+The application uses Streamlit's navigation system with a custom sidebar and a unified visual theme.
+
+### Run the Dashboard
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-**Important:** Both models remain independent Machine Learning components. The Streamlit application provides a unified interface without combining their training processes or changing their individual prediction logic.
-
----
-
-# 07. Technology Stack
-
-| Technology | Application |
-|---|---|
-| Python | Core development |
-| Pandas | Data manipulation |
-| NumPy | Numerical computation |
-| Scikit-learn | Machine Learning and preprocessing |
-| Matplotlib | Data visualization |
-| Seaborn | Exploratory data visualization |
-| Joblib | Model serialization |
-| Jupyter Notebook | Model experimentation |
-| Streamlit | Interactive application |
-
----
-
-# 08. Repository Structure
+Once running, open:
 
 ```text
-SYNERA-CIB-Financial-Health/
-│
-├── notebooks/
-│   └── Financial_Health_Classification.ipynb
-│
-├── models/
-│   └── financial_health_model.joblib
-│
-├── explainability/
-│   └── financial_health_explainability.py
-│
-├── outputs/
-│   ├── financial_health_config.json
-│   └── financial_health_metrics.json
-│
-├── app/
-│   └── streamlit_app.py
-│
-├── requirements.txt
-│
-└── README.md
+http://localhost:8501
 ```
 
-*The repository structure will be updated as the application integration and deployment files are finalized. The Streamlit application may be maintained in a shared application repository and referenced from both model repositories.*
+The current dashboard implementation focuses on the CIB (Bank 1) customer profile.
 
 ---
 
-# 09. SYNERA — Federated Banking Intelligence System
+## 08. Federated Banking Intelligence
 
-SYNERA is a graduation project exploring privacy-preserving intelligence across multiple simulated banking environments.
+### Learning Across Banks Without Centralizing Customer Data
 
-The system is designed around four independent banking environments:
+One of SYNERA's main architectural directions is Federated Learning.
+
+Traditional centralized Machine Learning requires data to be collected in a shared environment. However, financial institutions operate under strict data governance and privacy requirements.
+
+Federated Learning provides an alternative approach by allowing local model training while sharing model updates for collaborative learning.
+
+### Simulated Banking Environments
+
+The SYNERA prototype is designed around four independent simulated banking environments:
 
 | Bank | Institution |
 |---|---|
@@ -301,64 +299,197 @@ The system is designed around four independent banking environments:
 | Bank 3 | Banque Misr |
 | Bank 4 | Banque du Caire |
 
-Each bank maintains its own local customer data and develops local Machine Learning models.
+The prototype uses synthetic, non-IID banking datasets to represent differences in customer distributions and financial behavior across participating institutions.
 
-The broader project explores how participating banks can benefit from shared model intelligence without directly exchanging raw customer records.
+These are simulated profiles, not real banking partnerships or access to actual customer records.
 
-### Role of This Repository
+### Federated Learning Concept
 
-This repository represents the **CIB local Financial Health Classification implementation**.
+The intended workflow is:
 
-It contributes to the broader SYNERA architecture by providing one bank's local model, explainability logic, and deployment artifacts.
+1. Each bank maintains its own local dataset.
+2. Each bank trains a compatible local model.
+3. Local model updates are communicated to the aggregation process.
+4. The aggregation process produces a shared global model.
+5. The global model can be distributed back to participating banks.
+6. Local training and aggregation can continue across multiple rounds.
 
-The integration of local models into the Federated Learning workflow is a separate development stage and requires compatible model configurations and an appropriate aggregation strategy.
+### Conceptual Architecture
+
+```text
+       BANK 1             BANK 2
+         |                  |
+         v                  v
+    Local Model        Local Model
+         |                  |
+         +--------+---------+
+                  |
+             Model Updates
+                  |
+                  v
+          Federated Aggregation
+                  |
+                  v
+            Global Model
+                  |
+         +--------+---------+
+         |                  |
+         v                  v
+       BANK 3             BANK 4
+    Local Model        Local Model
+```
+
+**Privacy Consideration:** Federated Learning reduces the need to transfer raw customer records, but it does not automatically guarantee complete privacy. Additional privacy and security mechanisms may be required in a production banking environment.
+
+The federated integration is a separate development stage from the current CIB local dashboard and model implementations.
 
 ---
 
-# 10. Development Roadmap
+## 09. Technology Stack
 
-- [x] Financial data exploration and preparation.
+| Technology | Application |
+|---|---|
+| Python | Core development |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical computation |
+| Scikit-learn | Machine Learning and preprocessing |
+| Streamlit | Interactive dashboard |
+| Joblib | Model serialization |
+| Matplotlib | Data visualization |
+| Seaborn | Exploratory data visualization |
+| Jupyter Notebook | Model experimentation |
+| Flower | Federated Learning framework under evaluation/integration |
+
+The final dependency list is maintained in `requirements.txt`.
+
+---
+
+## 10. Repository Structure
+
+The CIB implementation includes model development, deployment artifacts, and the Streamlit application.
+
+```text
+SYNERA-CIB-Customer-Intelligence/
+│
+├── Customer_Segmentation/
+│   ├── notebooks/
+│   ├── models/
+│   └── outputs/
+│
+├── Financial_Health_Classification/
+│   ├── notebooks/
+│   ├── outputs_financial_health/
+│   └── explainability/
+│
+├── SYNERA_Dashboard/
+│   ├── app.py
+│   ├── core/
+│   │   ├── config.py
+│   │   └── theme.py
+│   ├── views/
+│   │   ├── overview.py
+│   │   ├── segments.py
+│   │   ├── financial_health.py
+│   │   ├── customer_360.py
+│   │   ├── scorer.py
+│   │   ├── models_validation.py
+│   │   └── about.py
+│   └── requirements.txt
+│
+└── README.md
+```
+
+*This is the intended logical organization. Actual folder and artifact names may differ as the repository evolves.*
+
+---
+
+## 11. Development Roadmap
+
+### Completed
+
+- [x] CIB customer data exploration and analysis.
+- [x] Customer Segmentation model development.
+- [x] K-Means clustering and segment interpretation.
 - [x] Financial Health Classification model development.
-- [x] Model evaluation and performance analysis.
-- [x] Financial Health Explainability development.
-- [ ] Streamlit application development.
-- [ ] Integrate Financial Health Classification into the application.
-- [ ] Integrate Customer Segmentation from its independent repository.
-- [ ] Build unified customer-level insights.
-- [ ] Add interactive banking analytics dashboards.
-- [ ] Prepare standardized local model interfaces across the four banks.
-- [ ] Integrate compatible local models into the broader Federated Learning workflow.
+- [x] Model evaluation and validation.
+- [x] Financial Health Explainability.
+- [x] Deployment artifact preparation.
+- [x] Unified Streamlit application.
+- [x] Customer Segmentation integration into the dashboard.
+- [x] Financial Health integration into the dashboard.
+- [x] Customer 360 and What-if Scorer modules.
+
+### In Progress / Next Steps
+
+- [ ] Complete integration testing across all dashboard modules.
+- [ ] Standardize preprocessing and model interfaces across all four banks.
+- [ ] Develop compatible federated training workflows.
+- [ ] Integrate local models into the Federated Learning architecture.
+- [ ] Evaluate global model performance against local baselines.
+- [ ] Expand cross-bank intelligence and comparative analytics.
+- [ ] Strengthen deployment and security considerations.
 
 ---
 
-# 11. Project Significance
+## 12. Business Value & Project Significance
 
-This implementation represents an important step toward more intelligent banking analytics.
+SYNERA explores how AI can support banking intelligence beyond traditional reporting.
 
-By combining financial health assessment with explainable predictions, the project aims to move beyond conventional classification outputs and provide a more interpretable view of customer financial conditions.
+Its capabilities address several important business needs:
 
-The planned integration with Customer Segmentation will further expand the analytical perspective by connecting customer behavioral profiles with financial health assessments.
+**Customer Understanding**
 
-Together, these capabilities form the foundation of a more comprehensive customer intelligence solution.
+Discover customer groups and financial behavior patterns through data-driven segmentation.
+
+**Financial Health Assessment**
+
+Provide structured assessments of individual customer financial conditions.
+
+**Interpretability**
+
+Make predictive outputs easier to understand through customer-level explanations.
+
+**Banking Intelligence**
+
+Bring multiple analytical capabilities into a unified interactive experience.
+
+**Privacy-Conscious Collaboration**
+
+Explore how financial institutions can benefit from collaborative learning without directly exchanging raw customer data.
+
+These capabilities form a foundation for a more comprehensive and intelligent banking ecosystem.
 
 ---
 
-# 12. Author & Project Credits
+## 13. Project Scope & Disclaimer
+
+SYNERA is an academic graduation project and a research-oriented prototype.
+
+- The banking environments are simulated.
+- The datasets are synthetic and do not represent actual bank customer records.
+- No real banking partnership or institutional endorsement is claimed.
+- Model outputs are experimental and are not intended for direct production lending or credit decisions.
+- Federated Learning integration and production-level privacy safeguards remain subject to further development and validation.
+
+---
+
+## 14. Author & Project Credits
 
 **Rahma Ashraf Ali Faragallah**
 
 AI Lead & AI Developer | Team Leader
 
-**Banking Environment:** Commercial International Bank (CIB) — Bank 1
+**Project:** SYNERA — Federated Banking Intelligence System
 
-**Graduation Project:** SYNERA — Federated Banking Intelligence System
+**Implementation:** CIB — Bank 1
 
-**Focus Areas:**
+**Core Areas of Contribution:**
 - Machine Learning
-- Customer Analytics
-- Financial Intelligence
-- Explainable AI
-- Federated Learning
+- Customer Segmentation
+- Financial Health Classification
+- Explainable Artificial Intelligence
+- Customer Intelligence
+- Federated Learning Architecture
 
 ---
 
@@ -366,6 +497,6 @@ AI Lead & AI Developer | Team Leader
 
 **A smarter banking experience begins with understanding the customer.**
 
-This project aims to transform customer financial data into interpretable intelligence, uncover meaningful patterns, and support more informed banking decisions.
+SYNERA aims to connect customer behavior, financial intelligence, explainable predictions, and privacy-conscious collaborative learning into one unified vision.
 
-Developed as part of **SYNERA — Federated Banking Intelligence System**.
+Moving beyond isolated models toward a more intelligent banking ecosystem.
