@@ -1,0 +1,122 @@
+{
+  "band_counts_all_customers": {
+    "Excellent": 29299,
+    "Good": 9239,
+    "Fair": 1344,
+    "Poor": 96,
+    "At Risk": 22
+  },
+  "selected_depth": 8,
+  "cv_selected_tree_dev": {
+    "accuracy": 0.9984,
+    "macro_f1": 0.9036,
+    "QWK": 0.9972,
+    "within_1_class": 1.0,
+    "recall_Poor+AtRisk": 0.8316
+  },
+  "cv_all_candidates_macro_f1": {
+    "A  raw money + age + tenure (gradient boosting)": 0.5806,
+    "B  raw money + behaviour (gradient boosting)": 0.5646,
+    "C  3 ratios (gradient boosting)": 0.9091,
+    "D  3 ratios (decision tree, depth 12)": 0.9036
+  },
+  "label_recovery_accuracy_3_ratios": 0.9991,
+  "label_recovery_accuracy_raw_money": 0.9191,
+  "holdout": {
+    "accuracy": 0.9984,
+    "macro_f1": 0.8436,
+    "QWK": 0.9967,
+    "within_1_class": 0.9999,
+    "recall_Poor+AtRisk": 0.9565
+  },
+  "holdout_support": {
+    "Excellent": 5860,
+    "Good": 1848,
+    "Fair": 269,
+    "Poor": 19,
+    "At Risk": 4
+  },
+  "default_rate_by_band_dev": {
+    "Excellent": 0.0759,
+    "Good": 0.1555,
+    "Fair": 0.3033,
+    "Poor": 0.4026,
+    "At Risk": 0.4444
+  },
+  "default_auc_dev_cv": {
+    "Health band only": 0.6104,
+    "Behaviour only": 0.6485,
+    "Band + behaviour": 0.6587,
+    "3 ratios + payment history": 0.6824,
+    "3 ratios + history + behaviour": 0.6842
+  },
+  "default_auc_holdout": {
+    "Health band only": 0.6329,
+    "Behaviour only": 0.6607,
+    "Band + behaviour": 0.6758,
+    "3 ratios + payment history": 0.7031,
+    "3 ratios + history + behaviour": 0.7077
+  },
+  "recovered_thresholds_top": [
+    {
+      "feature": "debt_to_income_ratio",
+      "threshold": 0.15,
+      "times_used": 4
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "threshold": 0.3,
+      "times_used": 4
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "threshold": 0.45,
+      "times_used": 3
+    },
+    {
+      "feature": "debt_to_income_ratio",
+      "threshold": 0.29,
+      "times_used": 1
+    },
+    {
+      "feature": "savings_to_income_ratio",
+      "threshold": 3.0,
+      "times_used": 1
+    },
+    {
+      "feature": "savings_to_income_ratio",
+      "threshold": 0.98,
+      "times_used": 1
+    },
+    {
+      "feature": "savings_to_income_ratio",
+      "threshold": 1.0,
+      "times_used": 1
+    },
+    {
+      "feature": "savings_to_income_ratio",
+      "threshold": 1.04,
+      "times_used": 1
+    },
+    {
+      "feature": "spend_ratio",
+      "threshold": 0.7,
+      "times_used": 11
+    },
+    {
+      "feature": "spend_ratio",
+      "threshold": 0.85,
+      "times_used": 5
+    },
+    {
+      "feature": "spend_ratio",
+      "threshold": 0.86,
+      "times_used": 2
+    },
+    {
+      "feature": "spend_ratio",
+      "threshold": 1.01,
+      "times_used": 1
+    }
+  ]
+}

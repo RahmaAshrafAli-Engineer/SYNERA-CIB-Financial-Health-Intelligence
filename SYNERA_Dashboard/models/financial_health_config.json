@@ -1,0 +1,37 @@
+{
+  "model": "DecisionTreeClassifier(max_depth=8)",
+  "features": [
+    "savings_to_income_ratio",
+    "debt_to_income_ratio",
+    "spend_ratio"
+  ],
+  "band_order": [
+    "Excellent",
+    "Good",
+    "Fair",
+    "Poor",
+    "At Risk"
+  ],
+  "benchmarks": {
+    "savings_to_income_ratio": 3.0,
+    "debt_to_income_ratio": 0.15,
+    "spend_ratio": 0.7
+  },
+  "feature_definitions": {
+    "savings_to_income_ratio": "savings / monthly_income (profile column)",
+    "debt_to_income_ratio": "existing_debt / (36 x monthly_income) (profile column)",
+    "spend_ratio": "estimated_monthly_transaction_spend / avg_monthly_income (profile columns)"
+  },
+  "deployed_on": "bank_1/train, all 40,000 customers (after validation); global_test not used",
+  "validated_model": {
+    "fitted_on": "development set, 32,000 customers",
+    "local_holdout_customers": 8000,
+    "local_holdout_metrics": {
+      "accuracy": 0.9984,
+      "macro_f1": 0.8436,
+      "QWK": 0.9967,
+      "within_1_class": 0.9999,
+      "recall_Poor+AtRisk": 0.9565
+    }
+  }
+}

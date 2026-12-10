@@ -1,0 +1,71 @@
+{
+  "overall_default_rate": 0.10355,
+  "customers": 40000,
+  "segment": {
+    "Active Transaction Customers": {
+      "n": 8281,
+      "default_rate": 0.0904480135249366,
+      "ci_low": 0.08445882269054901,
+      "ci_high": 0.09681700090674088,
+      "avg_previous_late_payments": 0.28921627822726725
+    },
+    "High Debt-Burdened Customers": {
+      "n": 6982,
+      "default_rate": 0.19836723002005155,
+      "ci_low": 0.18918055207907758,
+      "ci_high": 0.207885638897572,
+      "avg_previous_late_payments": 0.4666284732168433
+    },
+    "High-Income Savers": {
+      "n": 12665,
+      "default_rate": 0.05440189498618239,
+      "ci_low": 0.05058521888803638,
+      "ci_high": 0.05848880049347427,
+      "avg_previous_late_payments": 0.23332017370706673
+    },
+    "Low-Income Customers": {
+      "n": 12072,
+      "default_rate": 0.10926110006626905,
+      "ci_low": 0.10381987876590106,
+      "ci_high": 0.11495091810399193,
+      "avg_previous_late_payments": 0.28644797879390327
+    }
+  },
+  "band": {
+    "At Risk": {
+      "n": 22,
+      "default_rate": 0.45454545454545453,
+      "ci_low": 0.2692029418081332,
+      "ci_high": 0.6534020467926506,
+      "avg_previous_late_payments": 1.3636363636363635
+    },
+    "Excellent": {
+      "n": 29299,
+      "default_rate": 0.0753609338202669,
+      "ci_low": 0.07239368556018286,
+      "ci_high": 0.07843951827883394,
+      "avg_previous_late_payments": 0.25342161848527256
+    },
+    "Fair": {
+      "n": 1344,
+      "default_rate": 0.3013392857142857,
+      "ci_low": 0.2774032496308279,
+      "ci_high": 0.3264077204908153,
+      "avg_previous_late_payments": 0.5855654761904762
+    },
+    "Good": {
+      "n": 9239,
+      "default_rate": 0.16008225998484685,
+      "ci_low": 0.15274678468850608,
+      "ci_high": 0.16770028475615353,
+      "avg_previous_late_payments": 0.40632103041454704
+    },
+    "Poor": {
+      "n": 96,
+      "default_rate": 0.4166666666666667,
+      "ci_low": 0.3231156107133069,
+      "ci_high": 0.5166303205963056,
+      "avg_previous_late_payments": 0.7291666666666666
+    }
+  }
+}
